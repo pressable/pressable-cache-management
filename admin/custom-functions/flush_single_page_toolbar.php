@@ -196,6 +196,10 @@ if ( isset( $options['flush_object_cache_for_single_page'] ) && ! empty( $option
         } else {
             if ( ! function_exists('load_admin_toolbar_css') ) {
                 function load_admin_toolbar_css() {
+                    // Logged-out visitors have no toolbar: don't send them toolbar.css, admin-bar.css or dashicons.
+                    if ( ! is_admin_bar_showing() ) {
+                        return;
+                    }
                     $pcm_css_path = plugin_dir_path( dirname( __FILE__ ) ) . 'public/css/toolbar.css';
                     wp_enqueue_style( 'pressable-cache-management-toolbar',
                         plugin_dir_url( dirname( __FILE__ ) ) . 'public/css/toolbar.css',

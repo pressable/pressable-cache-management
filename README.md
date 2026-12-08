@@ -54,6 +54,10 @@ The plugin can be downloaded from the GitHub repository and installed manually v
 
 ## **Changelog**
 
+#### **Version 6.6.2 (Dec 8, 2026)**
+
+* Flush cache for single page: the toolbar stylesheet is now loaded only when the admin bar is showing. Since 6.x it was also loaded for logged-out visitors whenever the option was on, which pulled toolbar.css, admin-bar.min.css and dashicons.min.css into every public page (and into cached copies). Visitors never saw a toolbar; the change only removes the unused CSS.
+
 #### **Version 6.6.1 (Nov 13, 2026)**
 
 * Batcache status check: responses served from a stored copy (`x-ac: HIT` from the Edge Cache, or `x-sc: HIT` from the preload cache) are skipped, so an old copy saved while Batcache worked can no longer show "Batcache Active". If every response is a stored copy, the status is "Status Unavailable".

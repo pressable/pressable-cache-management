@@ -4,7 +4,7 @@ Tags: cache, batcache, object cache, edge cache, pressable
 Requires at least: 5.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 6.6.1
+Stable tag: 6.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -37,6 +37,9 @@ Pressable Cache Management gives you full control over object cache, Batcache, a
 4. Navigate to **Cache Management** in the admin sidebar
 
 == Changelog ==
+
+= 6.6.2 =
+* Flush cache for single page: the toolbar stylesheet is now loaded only when the admin bar is showing. Since 6.x it was also loaded for logged-out visitors whenever the option was on, which pulled toolbar.css, admin-bar.min.css and dashicons.min.css into every public page (and into cached copies). Visitors never saw a toolbar; the change only removes the unused CSS.
 
 = 6.6.1 =
 * Batcache status check: a response served from a stored copy, in the Edge Cache (x-ac: HIT) or the preload cache (x-sc: HIT), is now skipped. Its headers date from when it was stored, so a copy saved while Batcache worked could show "Batcache Active" after Batcache stopped. The next request uses a new fbclid[] value; if every response is a stored copy, the status is "Status Unavailable" instead of "Batcache Active".

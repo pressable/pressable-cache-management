@@ -1,5 +1,8 @@
 === Pressable Cache Management Change log ===
 
+= Version 6.6.2 (Dec 8, 2026) =
+* Flush cache for single page: the toolbar stylesheet is now loaded only when the admin bar is showing. Since 6.x it was also loaded for logged-out visitors whenever the option was on, which pulled toolbar.css, admin-bar.min.css and dashicons.min.css into every public page (and into cached copies). Visitors never saw a toolbar; the change only removes the unused CSS.
+
 = Version 6.6.1 (Nov 13, 2026) =
 * Batcache status check: a response served from a stored copy, in the Edge Cache (x-ac: HIT) or the preload cache (x-sc: HIT), is now skipped. Its headers date from when it was stored, so a copy saved while Batcache worked could show "Batcache Active" after Batcache stopped. The next request uses a new fbclid[] value; if every response is a stored copy, the status is "Status Unavailable" instead of "Batcache Active".
 * Flush Cache on Page Delete: the toggle description said it flushes the specific page. It now says what the setting does: it flushes the whole object cache, which also clears Batcache, when a published post or page is trashed, permanently deleted or restored from the trash.
