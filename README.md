@@ -54,6 +54,10 @@ The plugin can be downloaded from the GitHub repository and installed manually v
 
 ## **Changelog**
 
+#### **Version 6.6.3 (Dec 10, 2026)**
+
+* Batcache status badge: the Stape Cookie Keeper (_sbp) tip now warns that the same-origin custom loader's script (for example /metrics/stape/dtag/v8.js) is served by WordPress, so it returns a 404 while Lightweight 404s is on in MyPressable. It says to turn Lightweight 404s off for the site to use the loader, or keep it on and turn Cookie Keeper off instead.
+
 #### **Version 6.6.2 (Dec 8, 2026)**
 
 * Flush cache for single page: the toolbar stylesheet is now loaded only when the admin bar is showing. Since 6.x it was also loaded for logged-out visitors whenever the option was on, which pulled toolbar.css, admin-bar.min.css and dashicons.min.css into every public page (and into cached copies). Visitors never saw a toolbar; the change only removes the unused CSS.

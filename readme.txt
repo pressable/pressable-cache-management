@@ -4,7 +4,7 @@ Tags: cache, batcache, object cache, edge cache, pressable
 Requires at least: 5.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 6.6.2
+Stable tag: 6.6.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -37,6 +37,9 @@ Pressable Cache Management gives you full control over object cache, Batcache, a
 4. Navigate to **Cache Management** in the admin sidebar
 
 == Changelog ==
+
+= 6.6.3 =
+* Batcache status badge: the Stape Cookie Keeper (_sbp) tip now warns that the same-origin custom loader's script (for example /metrics/stape/dtag/v8.js) is served by WordPress, so it returns a 404 while Lightweight 404s is on in MyPressable. It says to turn Lightweight 404s off for the site to use the loader, or keep it on and turn Cookie Keeper off instead.
 
 = 6.6.2 =
 * Flush cache for single page: the toolbar stylesheet is now loaded only when the admin bar is showing. Since 6.x it was also loaded for logged-out visitors whenever the option was on, which pulled toolbar.css, admin-bar.min.css and dashicons.min.css into every public page (and into cached copies). Visitors never saw a toolbar; the change only removes the unused CSS.
