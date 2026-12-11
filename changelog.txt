@@ -1,5 +1,8 @@
 === Pressable Cache Management Change log ===
 
+= Version 6.6.4 (Dec 11, 2026) =
+* Batcache status badge: the Stape Cookie Keeper (_sbp) tip now recommends turning Cookie Keeper off. The same-origin custom loader is listed as an alternative with its caveats: Lightweight 404s must be off for the site, its requests can be rate limited by the platform firewall (no platform change can be made for that), and it should be tested thoroughly.
+
 = Version 6.6.3 (Dec 10, 2026) =
 * Batcache status badge: the Stape Cookie Keeper (_sbp) tip now warns that the same-origin custom loader's script (for example /metrics/stape/dtag/v8.js) is served by WordPress, so it returns a 404 while Lightweight 404s is on in MyPressable. It says to turn Lightweight 404s off for the site to use the loader, or keep it on and turn Cookie Keeper off instead.
 
