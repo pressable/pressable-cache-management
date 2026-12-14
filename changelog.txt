@@ -1,5 +1,8 @@
 === Pressable Cache Management Change log ===
 
+= Version 6.6.5 (Dec 14, 2026) =
+* Check for Updates: when the server has reached its hourly limit of update checks, the plugins page now shows a plain message (the site and plugin are fine, try again in about N minutes, or contact Pressable Support to have it updated) instead of a list of 403 API errors. It also no longer says "up to date" while checks are blocked.
+
 = Version 6.6.4 (Dec 11, 2026) =
 * Batcache status badge: the Stape Cookie Keeper (_sbp) tip now recommends turning Cookie Keeper off. The same-origin custom loader is listed as an alternative with its caveats: Lightweight 404s must be off for the site, its requests can be rate limited by the platform firewall (no platform change can be made for that), and it should be tested thoroughly.
 

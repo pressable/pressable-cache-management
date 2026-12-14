@@ -4,7 +4,7 @@ Tags: cache, batcache, object cache, edge cache, pressable
 Requires at least: 5.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 6.6.4
+Stable tag: 6.6.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -37,6 +37,9 @@ Pressable Cache Management gives you full control over object cache, Batcache, a
 4. Navigate to **Cache Management** in the admin sidebar
 
 == Changelog ==
+
+= 6.6.5 =
+* Check for Updates: when the server has reached its hourly limit of update checks, the plugins page now shows a plain message (the site and plugin are fine, try again in about N minutes, or contact Pressable Support to have it updated) instead of a list of 403 API errors. It also no longer says "up to date" while checks are blocked.
 
 = 6.6.4 =
 * Batcache status badge: the Stape Cookie Keeper (_sbp) tip now recommends turning Cookie Keeper off. The same-origin custom loader is listed as an alternative with its caveats: Lightweight 404s must be off for the site, its requests can be rate limited by the platform firewall (no platform change can be made for that), and it should be tested thoroughly.

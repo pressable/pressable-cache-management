@@ -4,7 +4,7 @@ Plugin Name:  Pressable Cache Management
 Description:  Pressable cache management made easy
 Plugin URI:   https://pressable.com/knowledgebase/pressable-cache-management-plugin/#overview
 Author:       Pressable CS Team
-Version:      6.6.4
+Version:      6.6.5
 Requires at least: 5.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -36,6 +36,49 @@ $pcm_update_checker = PucFactory::buildUpdateChecker(
 // Use tagged GitHub Releases as the update source.
 // To release an update: tag the commit as v5.x.x in GitHub and publish a Release.
 $pcm_update_checker->getVcsApi()->enableReleaseAssets();
+
+// ─── Friendly notice when update checks are rate-limited ─────────────────────
+// Pressable sites share outbound IPs, and the update source allows only 60
+// unauthenticated checks per hour per IP, so "Check for Updates" can fail with
+// 403/429 errors that mean nothing to a site owner. Replace them with a plain
+// message saying when to try again.
+add_action( 'puc_api_error', function ( $error, $response, $url, $slug ) {
+    if ( 'pressable-cache-management' !== $slug ) {
+        return;
+    }
+    $code = (int) wp_remote_retrieve_response_code( $response );
+    if ( 429 !== $code && ! ( 403 === $code && '0' === wp_remote_retrieve_header( $response, 'x-ratelimit-remaining' ) ) ) {
+        return;
+    }
+    $reset = (int) wp_remote_retrieve_header( $response, 'x-ratelimit-reset' );
+    if ( $reset <= time() ) {
+        $reset = time() + HOUR_IN_SECONDS;
+    }
+    set_site_transient( 'pcm_update_check_limited', $reset, $reset - time() );
+}, 10, 4 );
+
+// Hide the raw error list while limited; the message below explains it.
+add_filter( 'pre_set_site_transient_puc_manual_check_errors-pressable-cache-management', function ( $errors ) {
+    return get_site_transient( 'pcm_update_check_limited' ) ? array() : $errors;
+} );
+
+add_filter( 'puc_manual_check_message-pressable-cache-management', function ( $message, $status ) {
+    $reset = (int) get_site_transient( 'pcm_update_check_limited' );
+    if ( 'update_available' === $status || $reset <= time() ) {
+        return $message;
+    }
+    $minutes = max( 1, (int) ceil( ( $reset - time() ) / MINUTE_IN_SECONDS ) );
+    return esc_html( sprintf(
+        /* translators: %d: minutes until update checks work again */
+        _n(
+            'We couldn\'t check for updates to Pressable Cache Management just now, because this server has reached its limit of update checks for the hour. Your site and the plugin are working normally. Please try Check for Updates again in about %d minute, or contact Pressable Support and we\'ll update it for you.',
+            'We couldn\'t check for updates to Pressable Cache Management just now, because this server has reached its limit of update checks for the hour. Your site and the plugin are working normally. Please try Check for Updates again in about %d minutes, or contact Pressable Support and we\'ll update it for you.',
+            $minutes,
+            'pressable_cache_management'
+        ),
+        $minutes
+    ) );
+}, 10, 2 );
 
 // ─── Platform check ──────────────────────────────────────────────────────────
 if ( ! defined( 'IS_PRESSABLE' ) ) {
