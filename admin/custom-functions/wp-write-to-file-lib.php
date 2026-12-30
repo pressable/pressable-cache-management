@@ -1,5 +1,10 @@
 <?php
 
+// disable direct file access
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
 function pressable_cache_extend()
 {
 

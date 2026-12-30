@@ -101,8 +101,10 @@ if ( $enabled ) {
     // Reset so notice shows again next time it is re-enabled
     update_option( 'flush_batcache_for_woo_product_individual_page_activate_notice', 'activating' );
 
-    if ( file_exists( $mu_plugin_dest ) ) {
-        @unlink( $mu_plugin_dest );
+    // Flush only if the file was really removed: this runs on every wp-admin request,
+    // admin-ajax.php without a login included, so an unlink that keeps failing must
+    // not flush the whole cache each time.
+    if ( file_exists( $mu_plugin_dest ) && @unlink( $mu_plugin_dest ) ) {
         wp_cache_flush();
     }
 

@@ -55,10 +55,11 @@ if (isset($options['exempt_from_batcache']) && !empty($options['exempt_from_batc
 else
 {
     $obj_exclude_pages_from_batcache = WP_CONTENT_DIR . '/mu-plugins/pressable-cache-management/pcm_exclude_pages_from_batcache.php';
-    if (file_exists($obj_exclude_pages_from_batcache))
+    // Flush only if the file was really removed: this runs on every wp-admin request,
+    // admin-ajax.php without a login included, so an unlink that keeps failing must
+    // not flush the whole cache each time.
+    if (file_exists($obj_exclude_pages_from_batcache) && unlink($obj_exclude_pages_from_batcache))
     {
-        unlink($obj_exclude_pages_from_batcache);
-
         //Flush cache to enable deactivation take effect immediately
         wp_cache_flush();
     }

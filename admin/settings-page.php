@@ -1344,7 +1344,7 @@ function pressable_cache_management_display_settings_page() {
                         // Line 1: 🛡 Enabled — at: 12 Mar 2026, 4:11pm UTC
                         var statusHtml = shieldIcon + '<strong style="color:#059669;">' + enabledLabel + '</strong>';
                         if ( r.data.set_at ) {
-                            statusHtml += ' &mdash; ' + atLabel + ': ' + r.data.set_at;
+                            statusHtml += ' &mdash; ' + atLabel + ': ' + $('<span>').text(r.data.set_at).html();
                         }
 
                         // Line 2: Enabled until: 12 Mar 2026, 5:11pm UTC (indented under line 1)
@@ -1471,7 +1471,7 @@ function pressable_cache_management_display_settings_page() {
                 } else if (d.urls_preloaded !== null) {
                     parts.push(d.urls_preloaded + ' ' + T.pages.split(' ').slice(-2).join(' '));
                 }
-                if (d.finished_time) parts.push(T.finished + ': ' + d.finished_time);
+                if (d.finished_time) parts.push(T.finished + ': ' + $('<span>').text(d.finished_time).html());
                 if (d.error) parts.push('<span style="color:#dd3a03;">' + $('<span>').text(d.error).html() + '</span>');
                 if (!ecOn) parts.push('<span style="color:#b45309;">' + T.onNoEc + '</span>');
                 if (parts.length) html += '<br><span style="font-size:13px;color:#475569;font-weight:400;">' + parts.join(' &middot; ') + '</span>';

@@ -41,7 +41,10 @@ function pcm_abar_modal_html() {
 
 // ─── JS: Flush Object Cache ────────────────────────────────────────────────
 add_action( 'admin_footer', 'pcm_abar_object_js' );
-function pcm_abar_object_js() { ?>
+function pcm_abar_object_js() {
+    // No menu for this user, so no script and no nonce either.
+    if ( ! pcm_abar_can_view() ) return;
+    ?>
     <script>
     jQuery(document).ready(function($){
         $('li#wp-admin-bar-cache-purge .ab-item').on('click', function(e){
@@ -56,7 +59,9 @@ function pcm_abar_object_js() { ?>
 
 // ─── JS: Purge Edge Cache ──────────────────────────────────────────────────
 add_action( 'admin_footer', 'pcm_abar_edge_js' );
-function pcm_abar_edge_js() { ?>
+function pcm_abar_edge_js() {
+    if ( ! pcm_abar_can_view() ) return;
+    ?>
     <script>
     jQuery(document).ready(function($){
         $('li#wp-admin-bar-edge-purge .ab-item').on('click', function(e){
@@ -72,7 +77,9 @@ function pcm_abar_edge_js() { ?>
 
 // ─── JS: Flush Object + Edge Cache ────────────────────────────────────────
 add_action( 'admin_footer', 'pcm_abar_combined_js' );
-function pcm_abar_combined_js() { ?>
+function pcm_abar_combined_js() {
+    if ( ! pcm_abar_can_view() ) return;
+    ?>
     <script>
     jQuery(document).ready(function($){
         $('li#wp-admin-bar-combined-cache-purge .ab-item').on('click', function(e){

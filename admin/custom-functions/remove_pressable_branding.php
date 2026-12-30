@@ -1,5 +1,10 @@
 <?php //Pressable Cache Management - Custom function to turn on/off Pressable branding
 
+// disable direct file access
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
 
 /******************************
  * Show branding Option

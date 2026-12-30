@@ -69,3 +69,17 @@ foreach ($mu_plugins as $mu_plugin)
     }
 }
 
+/**
+ * Removes the Pressable API credentials (client ID and secret) that builds
+ * before October 2025 saved in the database. Nothing reads them any more,
+ * and a secret must not sit there unused until the plugin is uninstalled.
+ */
+foreach (['pressable_api_authentication_tab_options', 'pcm_client_id', 'pcm_client_secret'] as $pcm_old_option)
+{
+    // get_option() first: a missing option is answered from cache, while
+    // delete_option() queries the database on every call.
+    if (false !== get_option($pcm_old_option))
+    {
+        delete_option($pcm_old_option);
+    }
+}

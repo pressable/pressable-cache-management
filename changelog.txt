@@ -1,5 +1,12 @@
 === Pressable Cache Management Change log ===
 
+= Version 6.6.7 (Dec 30, 2026) =
+* Security: the Pressable API credentials (Client ID and Client Secret) that builds before October 2025 saved for the old API connection are now deleted from the database on the first wp-admin request after updating. Nothing has read them since the API connection was removed, but they stayed in wp_options until the plugin was uninstalled. If you connected the API in an old version and never revoked that API application in MyPressable, revoke it there too: deleting the saved copy does not cancel the secret.
+* Security: Extend Batcache, Exclude Pages from Batcache and Flush Batcache for WooCommerce product pages now flush the cache only after their mu-plugin file has really been copied or removed. These checks run on every wp-admin request, including admin-ajax.php for logged-out visitors, so when the file could not be written or removed (read-only or full disk) every such request flushed the whole object cache.
+* Security: the admin bar flush scripts and their nonce are now printed only for users who get the Cache Management menu. They were printed on every wp-admin page for any logged-in user; the capability check already stopped those users from flushing.
+* Security: the Edge Cache Preload finish time and the Defensive Mode start time are now escaped before they are shown on the settings page.
+* Security: added the direct file access check to remove_pressable_branding.php and wp-write-to-file-lib.php. Opening remove_pressable_branding.php directly ended in a PHP fatal error, which can show the server path.
+
 = Version 6.6.5 (Dec 14, 2026) =
 * Check for Updates: when the server has reached its hourly limit of update checks, the plugins page now shows a plain message (the site and plugin are fine, try again in about N minutes, or contact Pressable Support to have it updated) instead of a list of 403 API errors. It also no longer says "up to date" while checks are blocked.
 

@@ -28,9 +28,12 @@ if ( isset( $options['extend_batcache_checkbox'] ) && ! empty( $options['extend_
     $obj_extend_batcache_active = $obj_extend_batcache;
 
     if ( ! file_exists( $obj_extend_batcache ) ) {
-        // mu-plugin doesn't exist yet — this is a FRESH enable, copy file and queue notice
-        wp_cache_flush();
+        // mu-plugin doesn't exist yet — this is a FRESH enable, copy file and queue notice.
+        // Flush only once the copy has worked. This file runs on every wp-admin request,
+        // admin-ajax.php without a login included, so a flush placed before a copy that
+        // keeps failing let any visitor flush the whole cache on every request.
         if ( copy( $obj_extend_batcache_source, $obj_extend_batcache_active ) ) {
+            wp_cache_flush();
             // Mark notice as pending — will show ONCE on next admin page load, then clear itself
             update_option( 'pcm_extend_batcache_notice_pending', '1' );
         }
@@ -43,8 +46,8 @@ if ( isset( $options['extend_batcache_checkbox'] ) && ! empty( $options['extend_
     delete_option( 'pcm_extend_batcache_notice_pending' );
 
     $obj_extend_batcache = WP_CONTENT_DIR . '/mu-plugins/pressable-cache-management/pcm_extend_batcache.php';
-    if ( file_exists( $obj_extend_batcache ) ) {
-        unlink( $obj_extend_batcache );
+    // Flush only if the file was really removed (see the note above the copy).
+    if ( file_exists( $obj_extend_batcache ) && unlink( $obj_extend_batcache ) ) {
         wp_cache_flush();
     }
 }
